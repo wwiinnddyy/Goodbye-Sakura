@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GoodbyeSakura.ViewModels.Pages"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="560"
+             x:Class="GoodbyeSakura.Views.Pages.AboutPageView"
+             x:DataType="vm:AboutPageViewModel">
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Margin="0,0,0,24">
+            <TextBlock Text="{Binding Title}"
+                       FontSize="28"
+                       FontWeight="SemiBold" />
+
+            <ui:FASettingsExpander Header="{Binding AppName}"
+                                   Description="{Binding Description}"
+                                   IsExpanded="True">
+                <ui:FASettingsExpander.IconSource>
+                    <ui:FASymbolIconSource Symbol="Help" />
+                </ui:FASettingsExpander.IconSource>
+
+                <ui:FASettingsExpanderItem Content="版本"
+                                           Description="{Binding Version}" />
+                <ui:FASettingsExpanderItem Content="技术栈"
+                                           Description="{Binding Framework}" />
+                <ui:FASettingsExpanderItem Content="界面风格"
+                                           Description="Windows 设置风格：FANavigationView + FASettingsExpander" />
+            </ui:FASettingsExpander>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

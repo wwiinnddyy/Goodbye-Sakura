@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GoodbyeSakura.ViewModels.Pages"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="560"
+             x:Class="GoodbyeSakura.Views.Pages.HomePageView"
+             x:DataType="vm:HomePageViewModel">
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Margin="0,0,0,24">
+            <StackPanel Spacing="4">
+                <TextBlock Text="{Binding Title}"
+                           FontSize="28"
+                           FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Subtitle}"
+                           Opacity="0.75"
+                           FontSize="14" />
+            </StackPanel>
+
+            <ui:FASettingsExpander Header="快速开始"
+                                   Description="{Binding Description}"
+                                   IsExpanded="True">
+                <ui:FASettingsExpander.IconSource>
+                    <ui:FASymbolIconSource Symbol="Home" />
+                </ui:FASettingsExpander.IconSource>
+
+                <ui:FASettingsExpanderItem Content="左侧导航"
+                                           Description="点击汉堡按钮可折叠为小图标侧栏，符合 Windows 设置风格。" />
+                <ui:FASettingsExpanderItem Content="页面切换"
+                                           Description="通过 FANavigationView 切换主页、外观、常规与关于。" />
+                <ui:FASettingsExpanderItem Content="Fluent 控件"
+                                           Description="设置项使用 FASettingsExpander / FASettingsExpanderItem 呈现。" />
+            </ui:FASettingsExpander>
+
+            <ui:FASettingsExpander Header="建议下一步"
+                                   Description="在现有页面上继续扩展业务设置项。">
+                <ui:FASettingsExpander.IconSource>
+                    <ui:FASymbolIconSource Symbol="Bullets" />
+                </ui:FASettingsExpander.IconSource>
+                <ui:FASettingsExpanderItem Content="外观"
+                                           Description="主题模式、亚克力与透明效果。" />
+                <ui:FASettingsExpanderItem Content="常规"
+                                           Description="语言、开机启动与托盘行为。" />
+            </ui:FASettingsExpander>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

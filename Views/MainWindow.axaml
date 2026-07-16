@@ -1,0 +1,128 @@
+<ui:FAAppWindow xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="using:GoodbyeSakura.ViewModels"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:ui="using:FluentAvalonia.UI.Windowing"
+                xmlns:fac="using:FluentAvalonia.UI.Controls"
+                mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="720"
+                x:Class="GoodbyeSakura.Views.MainWindow"
+                x:DataType="vm:MainWindowViewModel"
+                Title="Goodbye, Sakura"
+                Width="1100"
+                Height="720"
+                MinWidth="860"
+                MinHeight="560"
+                WindowStartupLocation="CenterScreen"
+                TransparencyLevelHint="Mica, AcrylicBlur, None"
+                Background="{DynamicResource ApplicationPageBackgroundThemeBrush}">
+
+    <Design.DataContext>
+        <vm:MainWindowViewModel />
+    </Design.DataContext>
+
+    <Grid>
+        <!-- Immersive shell: fills the window under the caption buttons. -->
+        <fac:FANavigationView x:Name="NavView"
+                              PaneDisplayMode="Left"
+                              IsSettingsVisible="False"
+                              IsBackButtonVisible="False"
+                              OpenPaneLength="280"
+                              CompactPaneLength="48"
+                              IsPaneOpen="True"
+                              AlwaysShowHeader="False"
+                              IsPaneToggleButtonVisible="True"
+                              SelectionChanged="NavView_OnSelectionChanged">
+
+            <fac:FANavigationView.PaneHeader>
+                <!-- Spacer so menu items start below the shared title-bar band. -->
+                <Border Height="40" Background="Transparent" />
+            </fac:FANavigationView.PaneHeader>
+
+            <fac:FANavigationView.MenuItems>
+                <fac:FANavigationViewItem Content="主页"
+                                          Tag="Home"
+                                          IsSelected="True">
+                    <fac:FANavigationViewItem.IconSource>
+                        <fac:FASymbolIconSource Symbol="Home" />
+                    </fac:FANavigationViewItem.IconSource>
+                </fac:FANavigationViewItem>
+
+                <fac:FANavigationViewItem Content="外观"
+                                          Tag="Appearance">
+                    <fac:FANavigationViewItem.IconSource>
+                        <fac:FASymbolIconSource Symbol="DarkTheme" />
+                    </fac:FANavigationViewItem.IconSource>
+                </fac:FANavigationViewItem>
+
+                <fac:FANavigationViewItem Content="常规"
+                                          Tag="General">
+                    <fac:FANavigationViewItem.IconSource>
+                        <fac:FASymbolIconSource Symbol="Setting" />
+                    </fac:FANavigationViewItem.IconSource>
+                </fac:FANavigationViewItem>
+            </fac:FANavigationView.MenuItems>
+
+            <fac:FANavigationView.FooterMenuItems>
+                <fac:FANavigationViewItem Content="关于"
+                                          Tag="About">
+                    <fac:FANavigationViewItem.IconSource>
+                        <fac:FASymbolIconSource Symbol="Help" />
+                    </fac:FANavigationViewItem.IconSource>
+                </fac:FANavigationViewItem>
+            </fac:FANavigationView.FooterMenuItems>
+
+            <ContentControl Content="{Binding CurrentPage}"
+                            Margin="36,48,36,24" />
+        </fac:FANavigationView>
+
+        <!--
+          Immersive title band.
+          Left 48px is reserved for the NavigationView hamburger (visible + clickable).
+          The rest paints under min/max/close; hit-testing stops before caption buttons.
+        -->
+        <Border x:Name="TitleBarVisual"
+                Height="40"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Stretch"
+                Margin="48,0,0,0"
+                Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"
+                IsHitTestVisible="False"
+                ZIndex="20" />
+
+        <Grid Height="40"
+              VerticalAlignment="Top"
+              Margin="48,0,0,0"
+              ZIndex="21"
+              ColumnDefinitions="*,Auto">
+            <!-- Drag region: after hamburger, up to caption buttons -->
+            <Border x:Name="TitleBarDragRegion"
+                    Grid.Column="0"
+                    Background="Transparent"
+                    PointerPressed="TitleBarDrag_OnPointerPressed"
+                    DoubleTapped="TitleBarDrag_OnDoubleTapped">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="10"
+                            VerticalAlignment="Center"
+                            Margin="8,0,0,0"
+                            IsHitTestVisible="False">
+                    <Image Source="/Assets/avalonia-logo.ico"
+                           Width="16"
+                           Height="16"
+                           Stretch="Uniform" />
+                    <TextBlock Text="Goodbye, Sakura"
+                               FontSize="12"
+                               Opacity="0.9"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <!-- Visual continuation under caption buttons; no hit testing. -->
+            <Border x:Name="TitleBarCaptionOverlay"
+                    Grid.Column="1"
+                    Width="138"
+                    Background="{DynamicResource ApplicationPageBackgroundThemeBrush}"
+                    IsHitTestVisible="False" />
+        </Grid>
+    </Grid>
+</ui:FAAppWindow>

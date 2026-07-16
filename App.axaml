@@ -1,0 +1,21 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:GoodbyeSakura"
+             xmlns:sty="using:FluentAvalonia.Styling"
+             x:Class="GoodbyeSakura.App"
+             RequestedThemeVariant="Default">
+    <!-- "Default" follows the system theme. Use "Dark" or "Light" to force a variant. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <!--
+          PreferSystemTheme starts as True (跟随系统).
+          Appearance settings toggle it off when forcing Light/Dark via AppThemeService.
+        -->
+        <sty:FluentAvaloniaTheme PreferSystemTheme="True"
+                                 PreferUserAccentColor="True" />
+    </Application.Styles>
+</Application>
