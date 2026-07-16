@@ -5,8 +5,8 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="560"
-             x:Class="GoodbyeSakura.Views.Pages.GeneralPageView"
-             x:DataType="vm:GeneralPageViewModel">
+             x:Class="GoodbyeSakura.Views.Pages.SettingsPageView"
+             x:DataType="vm:SettingsPageViewModel">
 
     <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                   VerticalScrollBarVisibility="Auto">
@@ -15,9 +15,52 @@
                        FontSize="28"
                        FontWeight="SemiBold" />
 
+            <ui:FASettingsExpander Header="主题"
+                                    Description="选择应用的明暗主题。"
+                                    IsExpanded="True">
+                <ui:FASettingsExpander.IconSource>
+                    <ui:FASymbolIconSource Symbol="DarkTheme" />
+                </ui:FASettingsExpander.IconSource>
+
+                <ui:FASettingsExpanderItem Content="应用主题"
+                                           Description="跟随系统，或固定为浅色 / 深色。">
+                    <ui:FASettingsExpanderItem.Footer>
+                        <ComboBox MinWidth="160"
+                                  ItemsSource="{Binding ThemeOptions}"
+                                  SelectedItem="{Binding SelectedTheme}" />
+                    </ui:FASettingsExpanderItem.Footer>
+                </ui:FASettingsExpanderItem>
+            </ui:FASettingsExpander>
+
+            <ui:FASettingsExpander Header="视觉效果"
+                                    Description="窗口材质与透明效果。"
+                                    IsExpanded="True">
+                <ui:FASettingsExpander.IconSource>
+                    <ui:FASymbolIconSource Symbol="ColorFill" />
+                </ui:FASettingsExpander.IconSource>
+
+                <ui:FASettingsExpanderItem Content="Mica 背景"
+                                           Description="在支持的系统上使用 Mica 材质。">
+                    <ui:FASettingsExpanderItem.Footer>
+                        <ToggleSwitch IsChecked="{Binding UseMicaBackdrop}"
+                                      OnContent="开"
+                                      OffContent="关" />
+                    </ui:FASettingsExpanderItem.Footer>
+                </ui:FASettingsExpanderItem>
+
+                <ui:FASettingsExpanderItem Content="透明效果"
+                                           Description="允许窗口使用透明与模糊效果。">
+                    <ui:FASettingsExpanderItem.Footer>
+                        <ToggleSwitch IsChecked="{Binding UseTransparencyEffects}"
+                                      OnContent="开"
+                                      OffContent="关" />
+                    </ui:FASettingsExpanderItem.Footer>
+                </ui:FASettingsExpanderItem>
+            </ui:FASettingsExpander>
+
             <ui:FASettingsExpander Header="语言与区域"
-                                   Description="界面语言相关选项。"
-                                   IsExpanded="True">
+                                    Description="界面语言相关选项。"
+                                    IsExpanded="True">
                 <ui:FASettingsExpander.IconSource>
                     <ui:FASymbolIconSource Symbol="Globe" />
                 </ui:FASettingsExpander.IconSource>
@@ -33,8 +76,8 @@
             </ui:FASettingsExpander>
 
             <ui:FASettingsExpander Header="启动与后台"
-                                   Description="启动行为与托盘相关选项。"
-                                   IsExpanded="True">
+                                    Description="启动行为与托盘相关选项。"
+                                    IsExpanded="True">
                 <ui:FASettingsExpander.IconSource>
                     <ui:FASymbolIconSource Symbol="Clock" />
                 </ui:FASettingsExpander.IconSource>

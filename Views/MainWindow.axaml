@@ -41,22 +41,29 @@
 
             <fac:FANavigationView.MenuItems>
                 <fac:FANavigationViewItem Content="主页"
-                                          Tag="Home"
-                                          IsSelected="True">
+                                           Tag="Home"
+                                           IsSelected="True">
                     <fac:FANavigationViewItem.IconSource>
                         <fac:FASymbolIconSource Symbol="Home" />
                     </fac:FANavigationViewItem.IconSource>
                 </fac:FANavigationViewItem>
 
-                <fac:FANavigationViewItem Content="外观"
-                                          Tag="Appearance">
+                <fac:FANavigationViewItem Content="应用管理"
+                                           Tag="AppManagement">
                     <fac:FANavigationViewItem.IconSource>
-                        <fac:FASymbolIconSource Symbol="DarkTheme" />
+                        <fac:FASymbolIconSource Symbol="Shop" />
                     </fac:FANavigationViewItem.IconSource>
                 </fac:FANavigationViewItem>
 
-                <fac:FANavigationViewItem Content="常规"
-                                          Tag="General">
+                <fac:FANavigationViewItem Content="迎新管理"
+                                           Tag="Onboarding">
+                    <fac:FANavigationViewItem.IconSource>
+                        <fac:FASymbolIconSource Symbol="People" />
+                    </fac:FANavigationViewItem.IconSource>
+                </fac:FANavigationViewItem>
+
+                <fac:FANavigationViewItem Content="设置"
+                                           Tag="Settings">
                     <fac:FANavigationViewItem.IconSource>
                         <fac:FASymbolIconSource Symbol="Setting" />
                     </fac:FANavigationViewItem.IconSource>
@@ -65,7 +72,7 @@
 
             <fac:FANavigationView.FooterMenuItems>
                 <fac:FANavigationViewItem Content="关于"
-                                          Tag="About">
+                                           Tag="About">
                     <fac:FANavigationViewItem.IconSource>
                         <fac:FASymbolIconSource Symbol="Help" />
                     </fac:FANavigationViewItem.IconSource>

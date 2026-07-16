@@ -6,8 +6,9 @@ namespace GoodbyeSakura.ViewModels;
 public partial class MainWindowViewModel : ViewModelBase
 {
     private readonly HomePageViewModel _homePage = new();
-    private readonly AppearancePageViewModel _appearancePage = new();
-    private readonly GeneralPageViewModel _generalPage = new();
+    private readonly AppManagementPageViewModel _appManagementPage = new();
+    private readonly OnboardingPageViewModel _onboardingPage = new();
+    private readonly SettingsPageViewModel _settingsPage = new();
     private readonly AboutPageViewModel _aboutPage = new();
 
     public MainWindowViewModel()
@@ -22,8 +23,9 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         CurrentPage = tag switch
         {
-            "Appearance" => _appearancePage,
-            "General" => _generalPage,
+            "AppManagement" => _appManagementPage,
+            "Onboarding" => _onboardingPage,
+            "Settings" => _settingsPage,
             "About" => _aboutPage,
             _ => _homePage,
         };

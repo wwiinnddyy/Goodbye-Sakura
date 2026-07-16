@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GoodbyeSakura.ViewModels.Pages"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="560"
+             x:Class="GoodbyeSakura.Views.Pages.OnboardingPageView"
+             x:DataType="vm:OnboardingPageViewModel">
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Margin="0,0,0,24">
+            <TextBlock Text="{Binding Title}"
+                       FontSize="28"
+                       FontWeight="SemiBold" />
+
+            <TextBlock Text="{Binding Description}"
+                       FontSize="14"
+                       Opacity="0.75"
+                       TextWrapping="Wrap" />
+
+            <ui:FASettingsExpander Header="迎新步骤"
+                                    Description="示例步骤，后续替换为真实引导流程。"
+                                    IsExpanded="True">
+                <ui:FASettingsExpander.IconSource>
+                    <ui:FASymbolIconSource Symbol="People" />
+                </ui:FASettingsExpander.IconSource>
+
+                <ui:FASettingsExpanderItem Content="欢迎页"
+                                           Description="首次启动时的欢迎界面（示例）。" />
+                <ui:FASettingsExpanderItem Content="隐私与权限"
+                                           Description="请求必要权限的说明（示例）。" />
+                <ui:FASettingsExpanderItem Content="完成"
+                                           Description="进入主界面（示例）。" />
+            </ui:FASettingsExpander>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

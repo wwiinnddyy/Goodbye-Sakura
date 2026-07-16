@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:GoodbyeSakura.ViewModels.Pages"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="560"
+             x:Class="GoodbyeSakura.Views.Pages.AppManagementPageView"
+             x:DataType="vm:AppManagementPageViewModel">
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="16" Margin="0,0,0,24">
+            <TextBlock Text="{Binding Title}"
+                       FontSize="28"
+                       FontWeight="SemiBold" />
+
+            <TextBlock Text="{Binding Description}"
+                       FontSize="14"
+                       Opacity="0.75"
+                       TextWrapping="Wrap" />
+
+            <ui:FASettingsExpander Header="已安装应用"
+                                    Description="示例列表，后续替换为真实数据。"
+                                    IsExpanded="True">
+                <ui:FASettingsExpander.IconSource>
+                    <ui:FASymbolIconSource Symbol="Shop" />
+                </ui:FASettingsExpander.IconSource>
+
+                <ui:FASettingsExpanderItem Content="Goodbye, Sakura"
+                                           Description="当前应用（示例）。" />
+                <ui:FASettingsExpanderItem Content="示例应用 A"
+                                           Description="版本 1.0.0（示例）。" />
+                <ui:FASettingsExpanderItem Content="示例应用 B"
+                                           Description="版本 2.3.1（示例）。" />
+            </ui:FASettingsExpander>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

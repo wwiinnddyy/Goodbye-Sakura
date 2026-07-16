@@ -2,9 +2,9 @@ using Avalonia.Controls;
 
 namespace GoodbyeSakura.Views.Pages;
 
-public partial class AppearancePageView : UserControl
+public partial class AppManagementPageView : UserControl
 {
-    public AppearancePageView()
+    public AppManagementPageView()
     {
         InitializeComponent();
     }
