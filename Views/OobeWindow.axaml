@@ -1,0 +1,71 @@
+<ui:FAAppWindow xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="using:GoodbyeSakura.ViewModels"
+                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:ui="using:FluentAvalonia.UI.Windowing"
+                xmlns:fac="using:FluentAvalonia.UI.Controls"
+                mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="720"
+                x:Class="GoodbyeSakura.Views.OobeWindow"
+                x:DataType="vm:OobeWindowViewModel"
+                Title="OOBE"
+                WindowDecorations="None"
+                WindowState="FullScreen"
+                CanResize="False"
+                ShowInTaskbar="True"
+                TransparencyLevelHint="Mica, AcrylicBlur, None"
+                Background="{DynamicResource ApplicationPageBackgroundThemeBrush}">
+
+    <Design.DataContext>
+        <vm:OobeWindowViewModel />
+    </Design.DataContext>
+
+    <Grid>
+        <!-- Top-right exit control -->
+        <Button HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="0,20,24,0"
+                MinWidth="96"
+                Padding="16,8"
+                Content="退出"
+                Command="{Binding ExitCommand}"
+                ZIndex="10" />
+
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="16"
+                    MaxWidth="560">
+            <Border Width="72"
+                    Height="72"
+                    CornerRadius="16"
+                    HorizontalAlignment="Center"
+                    Background="{DynamicResource AccentFillColorDefaultBrush}">
+                <fac:FASymbolIcon Symbol="Home"
+                                 FontSize="32"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center"
+                                 Foreground="White" />
+            </Border>
+
+            <TextBlock Text="{Binding Headline}"
+                       FontSize="36"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center" />
+
+            <TextBlock Text="{Binding Description}"
+                       FontSize="15"
+                       Opacity="0.75"
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       LineHeight="22" />
+
+            <TextBlock Text="OOBE 类型窗口 · 全屏"
+                       FontSize="12"
+                       Opacity="0.5"
+                       HorizontalAlignment="Center"
+                       Margin="0,12,0,0" />
+        </StackPanel>
+    </Grid>
+</ui:FAAppWindow>

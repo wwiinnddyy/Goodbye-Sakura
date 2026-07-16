@@ -45,6 +45,24 @@
                 <ui:FASettingsExpanderItem Content="常规"
                                            Description="语言、开机启动与托盘行为。" />
             </ui:FASettingsExpander>
+
+            <ui:FASettingsExpander Header="OOBE"
+                                   Description="打开全屏首次体验（OOBE）类型窗口。"
+                                   IsExpanded="True">
+                <ui:FASettingsExpander.IconSource>
+                    <ui:FASymbolIconSource Symbol="FullScreen" />
+                </ui:FASettingsExpander.IconSource>
+
+                <ui:FASettingsExpanderItem Content="启动 OOBE 窗口"
+                                           Description="创建一个全屏 OOBE 类型窗口，可随时退出。">
+                    <ui:FASettingsExpanderItem.Footer>
+                        <Button Content="打开 OOBE"
+                                Classes="accent"
+                                MinWidth="120"
+                                Command="{Binding OpenOobeCommand}" />
+                    </ui:FASettingsExpanderItem.Footer>
+                </ui:FASettingsExpanderItem>
+            </ui:FASettingsExpander>
         </StackPanel>
     </ScrollViewer>
 </UserControl>
